@@ -1,0 +1,194 @@
+/* ====== Cartes de cours (catalogue, accueil, mes cours) ====== */
+
+/* auto-fill + min : les cartes gardent une taille régulière, même s'il n'y en a qu'une ou deux */
+.cours-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 262px), 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.cours-carte {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+
+.cours-carte:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+.cours-carte-image {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  color: rgba(255, 255, 255, 0.92);
+  background-position: center;
+  background-size: cover;
+}
+
+.cours-carte-initiales {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.cours-carte-categorie {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy-sidebar);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 999px;
+}
+
+.cours-carte-statut {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.cours-carte-statut.approved {
+  color: #166534;
+  background: var(--accent-green-soft);
+}
+
+.cours-carte-statut.pending {
+  color: #92400e;
+  background: var(--accent-gold-bg);
+}
+
+.cours-carte-statut.rejected {
+  color: #991b1b;
+  background: var(--accent-red-soft);
+}
+
+.cours-carte-corps {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 14px;
+}
+
+.cours-carte-titre {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cours-carte-description {
+  display: -webkit-box;
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.cours-carte-pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cours-carte-lien {
+  font-weight: 700;
+  color: var(--royal-blue);
+}
+
+/* ---- Catalogue : barre d'outils ---- */
+.catalogue-outils {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.catalogue-resume {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ---- Cartes de lives ---- */
+.lives-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+
+.live-carte {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.live-carte.en-direct {
+  border-color: var(--royal-blue);
+  box-shadow: 0 0 0 3px rgba(29, 91, 191, 0.12), var(--shadow-card);
+}
+
+.live-carte h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.live-carte-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.live-carte-pied {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}

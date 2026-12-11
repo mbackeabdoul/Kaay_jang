@@ -1,0 +1,240 @@
+/* Contrôle du live : badge « Prof », vérification d'attention, coupure des micros */
+
+.badge-prof {
+  margin-left: 6px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1b1b1b;
+  background: var(--accent-gold);
+  border-radius: 999px;
+}
+
+.tuile-nom .badge-prof {
+  margin-left: 2px;
+}
+
+.tuile-verif {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 3;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+
+.tuile-verif.attente {
+  background: var(--royal-blue);
+}
+
+.tuile-verif.present {
+  background: var(--accent-green);
+}
+
+.tuile-verif.silence {
+  background: #dc2626;
+  animation: verif-pulsation 1.2s ease-in-out infinite;
+}
+
+.verif-etat {
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-light);
+  border-radius: 999px;
+}
+
+.verif-etat.attente {
+  background: var(--royal-blue);
+}
+
+.verif-etat.present {
+  background: var(--accent-green);
+}
+
+.verif-etat.silence {
+  background: #dc2626;
+}
+
+.panneau-actions {
+  padding: 8px 0 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.panneau-actions .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.participant-solliciter:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Vérification d'attention côté apprenant : impossible à manquer */
+.salle-sollicitation {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(245, 183, 49, 0.35);
+  animation: verif-pulsation 1.4s ease-in-out infinite;
+}
+
+@keyframes verif-pulsation {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tuile-verif.silence,
+  .salle-sollicitation {
+    animation: none;
+  }
+}
+
+/* Menu « Plus » de la barre de contrôles */
+.menu-plus {
+  position: relative;
+  display: flex;
+}
+
+.menu-plus-liste {
+  position: absolute;
+  right: 0;
+  bottom: 58px;
+  z-index: 20;
+  min-width: 250px;
+  padding: 8px;
+  color: var(--text-primary);
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.menu-plus-titre {
+  margin: 4px 8px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.menu-plus-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  font-size: 14px;
+  color: var(--text-primary);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-plus-item:hover,
+.menu-plus-item:focus-visible {
+  background: var(--border-subtle);
+}
+
+.menu-plus-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.menu-plus-separateur {
+  margin: 6px 0;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Écran d'essai avant d'entrer */
+.essai {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(520px, 100%);
+  margin: 0 auto;
+  padding: 20px;
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.essai-titre {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.essai-texte {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.essai-apercu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  color: var(--text-light);
+  background: #1b2f58;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.essai-apercu video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.essai-niveau {
+  height: 8px;
+  background: var(--border-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.essai-niveau-barre {
+  height: 100%;
+  background: var(--accent-green);
+  transition: width 80ms linear;
+}
+
+.essai-boutons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.essai-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.essai-champ select {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+
+.essai-entrer {
+  width: 100%;
+}

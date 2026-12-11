@@ -1,0 +1,225 @@
+/* ====== Administration ====== */
+
+.admin-outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-outils .recherche-barre,
+.admin-outils > :first-child {
+  flex: 1 1 280px;
+}
+
+.admin-filtre {
+  min-width: 150px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--surface-white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.admin-utilisateur {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-light);
+  border-radius: 50%;
+}
+
+.admin-utilisateur strong {
+  display: block;
+}
+
+.admin-utilisateur small {
+  color: var(--text-muted);
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-actions select {
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13px;
+  background: var(--surface-white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.admin-mini-btn {
+  padding: 6px 11px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  background: var(--surface-white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.admin-mini-btn:hover:not(:disabled) {
+  color: var(--royal-blue);
+  border-color: var(--royal-blue);
+  background: var(--ice-blue-soft);
+}
+
+.admin-mini-btn.danger:hover:not(:disabled) {
+  color: #991b1b;
+  border-color: var(--accent-red);
+  background: var(--accent-red-soft);
+}
+
+.admin-mini-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- Fenêtre (créer un utilisateur) et tiroir (journal) ---- */
+.fenetre-fond {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(13, 28, 58, 0.55);
+}
+
+.fenetre {
+  width: min(520px, 100%);
+  max-height: calc(100vh - 40px);
+  padding: 26px;
+  overflow-y: auto;
+  background: var(--surface-white);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+}
+
+.fenetre-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.fenetre-entete h3 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--text-primary);
+}
+
+.fenetre-fermer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+}
+
+.fenetre-fermer:hover {
+  background: var(--input-bg);
+}
+
+.fenetre-ligne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 14px;
+}
+
+.fenetre-cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 6px 0 18px;
+}
+
+.fenetre-cases label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.tiroir {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 210;
+  display: flex;
+  flex-direction: column;
+  width: min(440px, 100%);
+  background: var(--surface-white);
+  box-shadow: -20px 0 50px rgba(13, 28, 58, 0.25);
+}
+
+.tiroir-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tiroir-entete h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.tiroir-entete small {
+  color: var(--text-muted);
+}
+
+.tiroir-corps {
+  flex: 1;
+  padding: 8px 22px 22px;
+  overflow-y: auto;
+}
+
+.journal-ligne {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.journal-ligne strong {
+  display: block;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.journal-ligne small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-muted);
+}

@@ -1,0 +1,81 @@
+/* Recherche et pagination des listes */
+.recherche {
+  margin-bottom: 14px;
+}
+
+.recherche-champ {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 420px;
+  padding: 0 12px;
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+.recherche-champ:focus-within {
+  border-color: var(--royal-blue);
+}
+
+.recherche-champ input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.recherche-effacer {
+  display: flex;
+  padding: 4px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.recherche-aide {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-muted);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination button[aria-current='page'] {
+  color: #FFFFFF;
+  background: var(--royal-blue);
+  border-color: var(--royal-blue);
+}
+
+.pagination-ellipsis {
+  color: var(--text-muted);
+  padding: 0 2px;
+}
