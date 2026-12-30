@@ -2,7 +2,7 @@
 
 Interface web React de la plateforme d'apprentissage en ligne **Kaay Jang**, permettant de parcourir des cours, suivre sa progression et participer à des sessions vidéo **en direct avec LiveKit**.
 
-> **API Back-end associée** : [Projets_Etudiants_Nodejs](https://github.com/mbackeabdoul/Projets_Etudiants_Nodejs)
+> **API Back-end associée** : [kaay-jang-backend](https://github.com/mbackeabdoul/kaay-jang-backend)
 
 ## Fonctionnalités
 
